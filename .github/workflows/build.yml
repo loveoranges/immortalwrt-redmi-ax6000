@@ -20,7 +20,7 @@ env:
   SUBTARGET: filogic
   PROFILE: xiaomi_redmi-router-ax6000-ubootmod
   # Pin PassWall from upstream Release; ImmortalWrt 25.12 feed may lag.
-  PASSWALL_TAG: 26.10.16-2
+  PASSWALL_TAG: 26.12.1-1
   EXTRA_PACKAGES: >-
     luci-app-passwall luci-i18n-passwall-zh-cn
     sing-box
@@ -97,11 +97,16 @@ jobs:
         run: |
           set -euo pipefail
           PW_BASE="https://github.com/Openwrt-Passwall/openwrt-passwall/releases/download/${PASSWALL_TAG}"
+          # PASSWALL_TAG like 26.12.1-1 → app 26.12.1-r1, i18n 26.12.1
+          PW_VER="${PASSWALL_TAG%-*}"
+          PW_REL="${PASSWALL_TAG##*-}"
+          APP_APK="luci-app-passwall-${PW_VER}-r${PW_REL}.apk"
+          I18N_APK="luci-i18n-passwall-zh-cn-${PW_VER}.apk"
           mkdir -p "${IB_DIR}/packages"
-          curl -fsSL --retry 3 -o "${IB_DIR}/packages/luci-app-passwall-26.10.16-r2.apk" \
-            "${PW_BASE}/25.12+_luci-app-passwall-26.10.16-r2.apk"
-          curl -fsSL --retry 3 -o "${IB_DIR}/packages/luci-i18n-passwall-zh-cn-26.10.16.apk" \
-            "${PW_BASE}/25.12+_luci-i18n-passwall-zh-cn-26.10.16.apk"
+          curl -fsSL --retry 3 -o "${IB_DIR}/packages/${APP_APK}" \
+            "${PW_BASE}/25.12+_${APP_APK}"
+          curl -fsSL --retry 3 -o "${IB_DIR}/packages/${I18N_APK}" \
+            "${PW_BASE}/25.12+_${I18N_APK}"
           ls -la "${IB_DIR}/packages/"
 
       - name: Build
