@@ -1,0 +1,5 @@
+#!/bin/sh
+# irqbalance ships with option enabled '0'; enable it on first boot.
+uci -q set irqbalance.irqbalance.enabled='1'
+uci -q commit irqbalance
+exit 0
