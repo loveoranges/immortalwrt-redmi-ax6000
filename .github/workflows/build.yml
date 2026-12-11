@@ -43,6 +43,7 @@ env:
     kmod-tcp-bbr kmod-sched-core
     luci-i18n-base-zh-cn
     tcpdump mtr-json bind-dig ethtool
+    irqbalance
     v2ray-geoip v2ray-geosite
 
 jobs:
